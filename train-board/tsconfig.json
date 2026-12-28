@@ -1,4 +1,0 @@
-{
-  "extends": "../tsconfig.json",
-  "include": ["worker.ts", "lib/**/*.ts"]
-}

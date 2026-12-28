@@ -19,7 +19,6 @@ Syncs Foursquare/Swarm checkins to an ATProto PDS (bsky.social) as `com.barryfro
 | `test/run.test.ts` | `npm test`: end-to-end tests of `run()` against node:sqlite shaped like D1 and a stubbed fetch |
 | `scripts/valtown-export.ts` | Bearer-token-protected Val Town HTTP file that dumped the val's SQLite state as SQL for the D1 import. Used once in the 2026-11-17 migration (see README); kept for reference |
 | `wrangler.toml` | Worker config: cron, D1 binding, vars, observability |
-| `train-board/` | Unrelated, self-contained Worker (own config, deps, README): live train status page for the car browser |
 
 `lib/` must stay runtime-neutral (plain `fetch`, no `node:*` imports, no env reads). The Worker passes `env` in, and the Node bootstrap scripts pass `process.env` values in. Because Node strips types rather than compiling, `lib/` and `bootstrap/` must use erasable TypeScript only (no enums, namespaces or parameter properties) and `import { type X }` for type-only imports. `erasableSyntaxOnly` and `verbatimModuleSyntax` in both tsconfigs enforce this. `lib/db.ts` and `lib/run.ts` are Worker-only (D1 types).
 
